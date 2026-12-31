@@ -1,20 +1,20 @@
-var monthNames = [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" ];
-var dayNames = [ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ];
+const monthNames = [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" ];
+const dayNames = [ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ];
 
 function setCookie(cname, cvalue) {
-  var timeElapsed  = Date().now;
-  var d = new Date(timeElapsed);
+  const timeElapsed  = Date().now;
+  const d = new Date(timeElapsed);
   d.setTime(d.getDate() + 365);
-  var expires = "expires="+ d.toUTCString();
+  const expires = "expires="+ d.toUTCString();
   document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
 }
   
 function getCookie(cname) {
-  var name = cname + "=";
-  var decodedCookie = decodeURIComponent(document.cookie);
-  var ca = decodedCookie.split(';');
-  for(var i = 0; i <ca.length; i++) {
-    var c = ca[i];
+  const name = cname + "=";
+  const decodedCookie = decodeURIComponent(document.cookie);
+  const ca = decodedCookie.split(';');
+  for(let i = 0; i <ca.length; i++) {
+    let c = ca[i];
     while (c.charAt(0) == ' ') {
       c = c.substring(1);
     }
@@ -109,23 +109,23 @@ function getTime(d) {
 }
 
 function formatAMPM(dateStr) {
-  var timeSplit = dateStr.split(':');
-  var hours = parseInt(timeSplit[0]);
-  var minutes = parseInt(timeSplit[1]);
-  var ampm = hours >= 12 ? 'pm' : 'am';
+  const timeSplit = dateStr.split(':');
+  let hours = parseInt(timeSplit[0]);
+  let minutes = parseInt(timeSplit[1]);
+  let ampm = hours >= 12 ? 'pm' : 'am';
   hours = hours % 12;
   hours = hours ? hours : 12; // the hour '0' should be '12'
   minutes = minutes < 10 ? '0'+minutes : minutes;
-  var strTime = hours + ':' + minutes + ' ' + ampm;
+  const strTime = hours + ':' + minutes + ' ' + ampm;
   return strTime;
 }
 
 function calculateMinutes(d1, d2) {
-  var start = new Date(d1);
-  var finish = new Date(d2);
+  const start = new Date(d1);
+  const finish = new Date(d2);
 
-  var diffInMilliseconds = Math.abs(start - finish);
-  var minutes = Math.floor(diffInMilliseconds / 1000 / 60);
+  const diffInMilliseconds = Math.abs(start - finish);
+  const minutes = Math.floor(diffInMilliseconds / 1000 / 60);
 
   return minutes;
 }
@@ -140,7 +140,7 @@ function calculateHours(minutes) {
 }
 
 function selectIndexByValue(select, value) {
-  for (var i=0; i < select.options.length; i++) {
+  for (let i = 0; i < select.options.length; i++) {
     if (select.options[i].value == value) {
       select.selectedIndex = i;
     }
@@ -148,7 +148,7 @@ function selectIndexByValue(select, value) {
 }
 
 function sendPost(url, data, callback) {
-  var xhttp = new XMLHttpRequest();
+  const xhttp = new XMLHttpRequest();
   xhttp.open("POST", url, true);
   xhttp.setRequestHeader("Content-type", "application/json");
   xhttp.send(data);
